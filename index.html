@@ -1,152 +1,143 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<meta charset="UTF-8">
-<title>GA Teaching Demo – Ecommerce</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VedPlant | Luxury Medicinal Greenery</title>
+    <style>
+        :root {
+            --ebony: #0d0d0d;
+            --gold: #c5a059;
+            --white: #ffffff;
+        }
 
-<style>
-body{
-  font-family: Arial, sans-serif;
-  background: linear-gradient(to right, #f8fafc, #e2e8f0);
-  padding: 20px;
-  margin: 0;
-}
-h2{
-  text-align: center;
-  margin-bottom: 30px;
-}
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--ebony);
+            color: var(--white);
+            margin: 0;
+            padding: 20px;
+        }
 
-/* Grid Layout */
-.grid{
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(250px,1fr));
-  gap: 25px;
-}
+        h1 {
+            text-align: center;
+            color: var(--gold);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--gold);
+            display: inline-block;
+            width: 100%;
+            padding-bottom: 10px;
+        }
 
-/* Product Card */
-.card{
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  cursor: pointer;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.08);
-  transition: all 0.3s ease;
-  position: relative;
-  overflow: hidden;
-}
+        /* Grid Layout */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
 
-/* Hover Effect */
-.card:hover{
-  transform: translateY(-8px);
-  box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-}
+        /* Product Card Luxury Style */
+        .product-card {
+            background: #1a1a1a;
+            border: 1px solid #333;
+            padding: 20px;
+            border-radius: 4px;
+            text-align: center;
+            transition: transform 0.3s, border-color 0.3s;
+        }
 
-/* Click Effect */
-.card:active{
-  transform: scale(0.98);
-}
+        .product-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--gold);
+        }
 
-/* Price Styling */
-.card p{
-  font-size: 18px;
-  font-weight: bold;
-  color: #2563eb;
-}
+        .product-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 2px;
+            filter: grayscale(20%);
+        }
 
-/* Button Styling */
-button{
-  width: 100%;
-  padding: 12px;
-  background: #2563eb;
-  color: white;
-  border: none;
-  margin-top: 15px;
-  cursor: pointer;
-  border-radius: 8px;
-  font-weight: bold;
-  transition: all 0.3s ease;
-}
-button:hover{
-  background: #1e40af;
-  transform: translateY(-2px);
-}
-button:active{
-  transform: scale(0.95);
-}
+        .product-card h3 {
+            color: var(--gold);
+            margin: 15px 0 5px 0;
+        }
 
-/* Fade animation */
-.card{
-  animation: fadeIn 0.5s ease forwards;
-  opacity: 0;
-}
-@keyframes fadeIn{
-  to{ opacity:1; }
-}
-</style>
+        .price {
+            font-size: 1.2rem;
+            color: var(--gold);
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
 
-<!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-EQMDD3LYBM"></script>
-<script>
-window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', 'G-EQMDD3LYBM', { 'debug_mode': true });
-</script>
+        .buy-btn {
+            background-color: var(--gold);
+            color: var(--ebony);
+            border: none;
+            padding: 12px 25px;
+            width: 100%;
+            font-weight: bold;
+            text-transform: uppercase;
+            cursor: pointer;
+            letter-spacing: 1px;
+        }
+
+        .buy-btn:hover {
+            background-color: #e5c07b;
+        }
+    </style>
 </head>
-
 <body>
-<h2>EduShop GA Teaching Demo</h2>
-<div class="grid" id="productGrid"></div>
 
-<script>
-const products = [
- { id:'p1', name:'Quantum Headphones', price:299, category:'Electronics'},
- { id:'p2', name:'Cotton Minimalist Tee', price:35, category:'Fashion'},
- { id:'p3', name:'Smart Leather Wallet', price:85, category:'Accessories'},
- { id:'p4', name:'Ultra-Wide Monitor', price:450, category:'Electronics'},
- { id:'p5', name:'Canvas Backpack', price:65, category:'Accessories'}
-];
+    <h1>VedPlant Boutique</h1>
 
-function trackProductView(product){
- gtag('event','view_item',{
-   product_name: product.name
- });
- console.log("Viewed:", product.name);
-}
+    <div class="grid">
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1596547609652-9cf5d8d76921?auto=format&fit=crop&w=400" alt="Aloe Vera">
+            <h3>Premium Aloe Vera</h3>
+            <p>Medicinal grade for skin healing & air purification.</p>
+            <div class="price">₹499</div>
+            <button class="buy-btn" onclick="startPayment('Aloe Vera', 499)">Buy Now</button>
+        </div>
 
-function addToCart(event,product){
- event.stopPropagation();
- gtag('event','add_to_cart',{
-   currency:'INR',
-   value: product.price,
-   items:[{
-     item_id: product.id,
-     item_name: product.name,
-     item_category: product.category,
-     price: product.price,
-     quantity:1
-   }]
- });
- alert(product.name+" added to cart");
-}
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1614594975525-e45190c55d0b?auto=format&fit=crop&w=400" alt="Snake Plant">
+            <h3>Sansevieria (Snake Plant)</h3>
+            <p>Exceptional air purifier for better sleep health.</p>
+            <div class="price">₹799</div>
+            <button class="buy-btn" onclick="startPayment('Snake Plant', 799)">Buy Now</button>
+        </div>
 
-function renderProducts(){
- const grid=document.getElementById("productGrid");
- products.forEach(product=>{
-   const card=document.createElement("div");
-   card.className="card";
-   card.onclick=()=>trackProductView(product);
-   card.innerHTML=`
-     <h3>${product.name}</h3>
-     <p>₹${product.price}</p>
-     <button onclick="addToCart(event, ${JSON.stringify(product).replace(/"/g,'&quot;')})">Add to Cart</button>
-   `;
-   grid.appendChild(card);
- });
-}
-renderProducts();
-</script>
+        <div class="product-card">
+            <img src="https://images.unsplash.com/photo-1637651013589-322146977232?auto=format&fit=crop&w=400" alt="Tulsi">
+            <h3>Holy Basil (Tulsi)</h3>
+            <p>Traditional medicinal herb for immunity and stress.</p>
+            <div class="price">₹299</div>
+            <button class="buy-btn" onclick="startPayment('Holy Basil', 299)">Buy Now</button>
+        </div>
+    </div>
+
+    <script>
+        function startPayment(name, price) {
+            // STEP 1: Simulate the Payment Gateway Popup
+            let card = prompt(`SECURE CHECKOUT\nItem: ${name}\nTotal: ₹${price}\n\nEnter Card Number (Use 4242 4242 4242 4242 for Demo):`);
+            
+            if (card) {
+                // STEP 2: Show Processing State
+                alert("Connecting to Secure Gateway...");
+                
+                // STEP 3: Simulate Success Delay
+                setTimeout(() => {
+                    alert("Order Successful!\n\nTransaction ID: VP-" + Math.floor(Math.random() * 1000000) + "\nYour " + name + " will be shipped to your address.");
+                }, 1000);
+            }
+        }
+    </script>
 
 </body>
 </html>
-
